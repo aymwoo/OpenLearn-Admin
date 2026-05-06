@@ -1,0 +1,3 @@
+## 2024-05-06 - Optimize sysinfo polling performance
+**Learning:** `sysinfo`'s `refresh_all()` is expensive as it updates all system metrics. Additionally, repeatedly re-instantiating `Disks::new_with_refreshed_list()` causes unnecessary overhead when polling periodically. For sysinfo v0.36.1, existing instances can be efficiently updated with `refresh(true)`.
+**Action:** When periodically polling specific system metrics (e.g. CPU, memory, and disks), cache the `Disks` instance using a `Mutex` inside `AppState` and call targeted refresh methods (`sys.refresh_cpu_usage()`, `sys.refresh_memory()`, and `disks.refresh(true)`) instead of performing a global refresh.
