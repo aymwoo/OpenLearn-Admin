@@ -1,0 +1,3 @@
+## 2024-05-07 - Sysinfo Polling Overhead Optimization
+**Learning:** Calling `sys.refresh_all()` and instantiating `Disks::new_with_refreshed_list()` on every system info poll creates significant CPU and memory overhead, especially when polled frequently by the frontend dashboard. The `sysinfo` crate (v0.36.1) allows for targeted component refreshes, which are vastly more performant.
+**Action:** When working with `sysinfo` for periodic dashboard metrics, cache the `System` and `Disks` structures in `AppState`. Use targeted refreshes like `sys.refresh_cpu_usage()`, `sys.refresh_memory()`, and `disks.refresh(true)` instead of global refreshes or instantiating new structs repeatedly.
