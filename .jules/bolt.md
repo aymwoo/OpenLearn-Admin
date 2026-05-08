@@ -1,0 +1,3 @@
+## 2024-06-25 - sysinfo crate optimization in Tauri backend
+**Learning:** Polling system status in the Tauri backend using `sys.refresh_all()` creates excessive, unnecessary CPU usage due to refreshing unused information, and creating a new `Disks` instance using `Disks::new_with_refreshed_list()` repeatedly per API call leads to poor performance. Additionally, in sysinfo v0.36.1, `Disks` instance uses `disks.refresh(true)` instead of `refresh_list()`.
+**Action:** When periodically polling system states, avoid calling `sys.refresh_all()`. Instead, selectively refresh required metrics (e.g., `sys.refresh_cpu_usage()`, `sys.refresh_memory()`). Also, cache `Disks` in `AppState` and update it using `disks.refresh(true)` rather than re-instantiating it.
