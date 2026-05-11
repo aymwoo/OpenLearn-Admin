@@ -1,0 +1,3 @@
+## 2025-02-12 - Optimize system info polling performance
+**Learning:** In the sysinfo crate (v0.36.1), calling `sys.refresh_all()` is expensive as it polls all available system metrics. Additionally, repeatedly allocating and refreshing the disk list via `Disks::new_with_refreshed_list()` adds unnecessary overhead.
+**Action:** Instead of `refresh_all()`, selectively refresh only required metrics (e.g., `sys.refresh_cpu_usage()`, `sys.refresh_memory()`). Cache `Disks` inside a `Mutex` in `AppState` and use `disks.refresh(true)` instead of creating a new instance on every polling request to reduce CPU and polling cost.
