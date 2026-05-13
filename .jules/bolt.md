@@ -1,0 +1,3 @@
+## 2024-05-24 - Bolt: Optimize system info polling
+**Learning:** The sysinfo crate's `refresh_all` is highly expensive for periodic polling. Additionally, in sysinfo v0.36.1, `refresh_list()` is not available directly on the instance. To optimally poll disks, the `Disks` struct should be instantiated once and refreshed with `disks.refresh(true)` instead.
+**Action:** When working with sysinfo for frequent metrics, cache the `Disks` instance and explicitly call only the necessary refresh functions (e.g., `refresh_cpu_usage()`, `refresh_memory()`, and `refresh(true)` for disks) instead of broad or recreating functions like `refresh_all()` or `new_with_refreshed_list()`.
