@@ -1,0 +1,3 @@
+## 2024-05-15 - Optimize System Info Polling
+**Learning:** In the Tauri backend using the `sysinfo` crate, periodically polling system stats (like CPU and memory) can become a bottleneck if `sys.refresh_all()` is repeatedly called, as it updates many unnecessary data points (networks, processes, etc.). Additionally, repeatedly instantiating `Disks::new_with_refreshed_list()` adds further overhead.
+**Action:** When periodically polling for specific system metrics, selectively update only the required data (e.g., `sys.refresh_cpu_usage()`, `sys.refresh_memory()`). For disks, cache the `Disks` instance in the application state and use `disks.refresh(true)` instead of repeatedly instantiating it.
