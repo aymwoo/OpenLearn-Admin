@@ -1,0 +1,3 @@
+## 2024-05-23 - Optimize sysinfo polling
+**Learning:** `sysinfo::System::refresh_all()` is a severe performance bottleneck when called periodically for polling system metrics. Furthermore, recreating `Disks::new_with_refreshed_list()` involves expensive re-fetching of block devices from the OS.
+**Action:** Always selectively refresh only the required metrics (e.g., `sys.refresh_cpu_usage()` and `sys.refresh_memory()`). For disk metrics, cache the `Disks` instance in the application state (e.g., inside `AppState` via a `Mutex`) and update it incrementally using `disks.refresh(true)` instead of recreating it.
