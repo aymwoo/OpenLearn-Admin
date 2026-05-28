@@ -1,0 +1,3 @@
+## 2024-05-28 - Sysinfo Metrics Polling Optimization
+**Learning:** Polling system metrics using `sys.refresh_all()` is a significant performance bottleneck in the Rust backend as it requests all metrics synchronously, many of which are unused. In addition, recreating the `Disks` struct repeatedly with `Disks::new_with_refreshed_list()` adds unnecessary overhead.
+**Action:** When periodically polling system states using the `sysinfo` crate, avoid calling `sys.refresh_all()`. Instead, use selective refreshes for only the needed metrics (e.g., `sys.refresh_cpu_usage()`, `sys.refresh_memory()`). For disk metrics, cache `Disks` in `AppState` and update it using `disks.refresh(true)` instead of recreating the instance.
