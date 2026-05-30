@@ -26,6 +26,8 @@ describe('backupRepo', () => {
 
     const sourcePath = '/my/repo/path';
     await expect(backupRepo(sourcePath)).rejects.toThrow('Backup failed');
+  });
+});
 describe('git', () => {
   describe('pullRepo', () => {
     beforeEach(() => {
@@ -64,7 +66,6 @@ describe('git', () => {
       vi.mocked(invoke).mockRejectedValueOnce('Authentication failed');
 
       const result = await pullRepo('/path/to/repo');
-
       expect(invoke).toHaveBeenCalledWith('git_pull', { path: '/path/to/repo', force: false });
       expect(result).toEqual({ success: false, message: 'Authentication failed' });
     });
