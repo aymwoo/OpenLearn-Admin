@@ -15,6 +15,7 @@ use tauri::{command, Emitter, State, Window, Manager};
 
 struct AppState {
     system: Mutex<System>,
+    disks: Mutex<Disks>,
     is_syncing: Arc<Mutex<bool>>,
     current_progress: Arc<Mutex<FetchProgress>>,
 }
@@ -32,10 +33,14 @@ struct SystemInfo {
 
 #[command]
 fn get_system_info(state: State<'_, AppState>) -> Result<SystemInfo, String> {
-    let mut sys = state.system.lock().map_err(|e| format!("锁错误: {}", e))?;
-    sys.refresh_all();
+    // Refresh only the required system metrics to optimize performance
+    let mut sys = state.system.lock().map_err(|e| format!("系统状态锁错误: {}", e))?;
+    sys.refresh_cpu_usage();
+    sys.refresh_memory();
 
-    let disks = Disks::new_with_refreshed_list();
+    let mut disks = state.disks.lock().map_err(|e| format!("磁盘状态锁错误: {}", e))?;
+    disks.refresh(true); // Cache Disks and refresh instead of re-instantiating
+
     let mut disk_total = 0;
     let mut disk_available = 0;
     for disk in disks.list() {
@@ -1653,7 +1658,8 @@ pub fn run() {
 
     if let Err(e) = tauri::Builder::default()
         .manage(AppState { 
-            system: Mutex::new(System::new_all()),
+            system: Mutex::new(System::new()),
+            disks: Mutex::new(Disks::new_with_refreshed_list()),
             is_syncing: Arc::new(Mutex::new(false)),
             current_progress: Arc::new(Mutex::new(FetchProgress {
                 stage: "idle".to_string(),
