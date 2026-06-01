@@ -1,0 +1,3 @@
+## 2024-06-01 - Optimize system info polling performance
+**Learning:** In the Rust backend, calling `sys.refresh_all()` from the `sysinfo` crate inside a periodic polling command (`get_system_info`) causes significant performance overhead and unnecessary disk checks. Furthermore, in `sysinfo` v0.36, instantiating `Disks::new_with_refreshed_list()` on every poll is very slow.
+**Action:** When polling for system state metrics, avoid `refresh_all()`. Cache the `Disks` instance inside Tauri's `AppState` wrapped in a `Mutex`, and call `disks.refresh(true)` instead. For system metrics, selectively call `sys.refresh_cpu_usage()` and `sys.refresh_memory()`.
