@@ -1,0 +1,3 @@
+## 2024-05-24 - Optimize Rust sysinfo polling performance
+**Learning:** Polling system info (like disks and CPU) frequently in Rust backend using `sysinfo` can be very slow if we rebuild structs like `Disks::new_with_refreshed_list()` from scratch every time, or if we use `System::refresh_all()` instead of only refreshing the specific components needed.
+**Action:** When using `sysinfo` to periodically fetch metrics, cache the `System` and `Disks` objects (e.g. inside a Tauri `AppState`), and only call `refresh(true)` or `refresh_cpu_usage()`/`refresh_memory()` respectively instead of recreating the lists or refreshing everything.
