@@ -1,0 +1,3 @@
+## 2024-05-24 - Backend `sys.refresh_all()` optimization
+**Learning:** Calling `sys.refresh_all()` on the `System` struct in the `sysinfo` crate grabs all kinds of performance stats (network, components, all processes, etc.) which is completely unnecessary when only CPU and memory are needed. Additionally, continuously re-creating `Disks` objects via `Disks::new_with_refreshed_list()` is a costly overhead.
+**Action:** Selectively refresh `sys.refresh_cpu_usage()` and `sys.refresh_memory()`. Cache `Disks` inside `AppState` behind a `Mutex` and just call `disks.refresh(true)` to avoid polling the whole system.
