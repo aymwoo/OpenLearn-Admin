@@ -1,0 +1,3 @@
+## 2024-06-06 - Optimize Sysinfo Polling Performance
+**Learning:** `sysinfo::System::refresh_all()` and instantiating a new `sysinfo::Disks` object are heavy operations, especially when called repeatedly in a short interval (e.g., via `setInterval` from the frontend). It can cause performance bottlenecks and unnecessary I/O overhead.
+**Action:** Always use specific refresh methods like `sys.refresh_cpu_usage()` and `sys.refresh_memory()` when possible. Cache expensive objects like `Disks` in the application state and use `disks.refresh(true)` to update them incrementally instead of re-instantiating.
