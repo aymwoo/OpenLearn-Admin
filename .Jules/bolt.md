@@ -1,0 +1,3 @@
+## 2024-06-07 - Avoid full system refresh in Tauri backend
+**Learning:** `sysinfo` crate's `refresh_all()` is extremely expensive because it iterates over all processes, users, and disks. Using `Disks::new_with_refreshed_list()` repeatedly also triggers expensive I/O operations on block devices which causes CPU bottlenecks when polled frequently.
+**Action:** When gathering specific metrics like CPU/memory usage, strictly use targeted refresh methods like `sys.refresh_cpu_usage()` and `sys.refresh_memory()`. For disk info, cache the `Disks` struct in Tauri's managed `AppState` inside a `Mutex` and just call `refresh(true)` instead of recreating it (note: `refresh_list()` does not exist for `Disks` in sysinfo v0.36.1).
