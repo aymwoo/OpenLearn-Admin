@@ -1,0 +1,3 @@
+## 2024-05-15 - Optimize sysinfo crate periodic polling
+**Learning:** The sysinfo crate's `System::refresh_all()` is expensive as it polls all available system metrics. When periodically fetching specific metrics, targeted refresh methods (like `sys.refresh_cpu_usage()` and `sys.refresh_memory()`) significantly reduce CPU overhead. Additionally, rather than instantiating `Disks::new_with_refreshed_list()` repeatedly which triggers full disk rescans, the `Disks` instance should be cached and updated using `.refresh(true)`.
+**Action:** Always selectively refresh only the data required by the application when using the sysinfo crate, and cache large structures like `Disks` or `Networks` across API calls.
