@@ -361,11 +361,15 @@ export default function SetupWizard() {
       <div className="grid grid-cols-2 gap-4 mb-6">
         <div className="p-4 bg-gray-50 rounded-lg">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-sm text-gray-600">强制覆盖本地冲突</span>
+            <span className="text-sm text-gray-600" id="force-push-label">强制覆盖本地冲突</span>
             <button
               type="button"
+              role="switch"
+              aria-checked={config.forcePush}
+              aria-labelledby="force-push-label"
+              aria-describedby="force-push-desc"
               onClick={() => setConfig({ ...config, forcePush: !config.forcePush })}
-              className={`w-10 h-5 rounded-full transition-colors ${
+              className={`w-10 h-5 rounded-full transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#4d59a3] focus-visible:outline-none ${
                 config.forcePush ? 'bg-[#4d59a3]' : 'bg-gray-300'
               }`}
             >
@@ -376,15 +380,19 @@ export default function SetupWizard() {
               />
             </button>
           </div>
-          <p className="text-xs text-gray-500">当本地与远端冲突时，使用远端版本</p>
+          <p className="text-xs text-gray-500" id="force-push-desc">当本地与远端冲突时，使用远端版本</p>
         </div>
         <div className="p-4 bg-gray-50 rounded-lg">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-sm text-gray-600">拉取前备份</span>
+            <span className="text-sm text-gray-600" id="backup-before-pull-label">拉取前备份</span>
             <button
               type="button"
+              role="switch"
+              aria-checked={config.backupBeforePull}
+              aria-labelledby="backup-before-pull-label"
+              aria-describedby="backup-before-pull-desc"
               onClick={() => setConfig({ ...config, backupBeforePull: !config.backupBeforePull })}
-              className={`w-10 h-5 rounded-full transition-colors ${
+              className={`w-10 h-5 rounded-full transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#4d59a3] focus-visible:outline-none ${
                 config.backupBeforePull ? 'bg-[#4d59a3]' : 'bg-gray-300'
               }`}
             >
@@ -395,7 +403,7 @@ export default function SetupWizard() {
               />
             </button>
           </div>
-          <p className="text-xs text-gray-500">在拉取更新前自动备份本地仓库</p>
+          <p className="text-xs text-gray-500" id="backup-before-pull-desc">在拉取更新前自动备份本地仓库</p>
         </div>
       </div>
     </div>
