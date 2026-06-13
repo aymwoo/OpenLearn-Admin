@@ -380,22 +380,27 @@ export default function SetupWizard() {
         </div>
         <div className="p-4 bg-gray-50 rounded-lg">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-sm text-gray-600">拉取前备份</span>
+            <span id="setup-backup-pull-label" className="text-sm text-gray-600">拉取前备份</span>
             <button
               type="button"
+              role="switch"
+              aria-checked={config.backupBeforePull}
+              aria-labelledby="setup-backup-pull-label"
+              aria-describedby="setup-backup-pull-desc"
               onClick={() => setConfig({ ...config, backupBeforePull: !config.backupBeforePull })}
-              className={`w-10 h-5 rounded-full transition-colors ${
+              className={`w-10 h-5 rounded-full transition-colors focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-[#4d59a3] focus-visible:ring-offset-1 ${
                 config.backupBeforePull ? 'bg-[#4d59a3]' : 'bg-gray-300'
               }`}
             >
               <span
+                aria-hidden="true"
                 className={`block w-4 h-4 bg-white rounded-full shadow-sm transform transition-transform ${
                   config.backupBeforePull ? 'translate-x-5' : 'translate-x-0.5'
                 }`}
               />
             </button>
           </div>
-          <p className="text-xs text-gray-500">在拉取更新前自动备份本地仓库</p>
+          <p id="setup-backup-pull-desc" className="text-xs text-gray-500">在拉取更新前自动备份本地仓库</p>
         </div>
       </div>
     </div>
