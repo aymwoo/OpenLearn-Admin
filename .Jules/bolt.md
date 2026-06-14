@@ -1,0 +1,3 @@
+## 2024-06-14 - Selective sysinfo refreshing
+**Learning:** `sysinfo`'s `refresh_all` is computationally expensive and refreshes everything, including networks, processes, components, etc., even if we only need CPU, memory, and disk.
+**Action:** When using `sysinfo`, selectively refresh only the required data (e.g., `refresh_cpu_usage`, `refresh_memory`) instead of `refresh_all()`. For disks, reuse a cached `Disks` instance rather than instantiating a new one with `Disks::new_with_refreshed_list()`. In version 0.36 of sysinfo, `disks.refresh()` requires a boolean argument like `disks.refresh(true)` instead of `disks.refresh_list()`.
