@@ -662,6 +662,7 @@ const applyDashboardData = (data: DashboardData) => {
                     </div>
                   </div>
                   <button
+                    aria-label="重试连接 Web 服务"
                     onClick={() => { 
                       setWsConnectionError(null); 
                       getWebServiceInfo(configRef.current?.webServiceUrl || '').then(info => {
@@ -958,10 +959,11 @@ const applyDashboardData = (data: DashboardData) => {
                 </div>
               </div>
               <button 
+                aria-label="关闭更新日志"
                 onClick={() => setShowChangelog(false)}
-                className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors"
+                className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
-                <span className="material-symbols-outlined">close</span>
+                <span className="material-symbols-outlined" aria-hidden="true">close</span>
               </button>
             </div>
             <div className="p-8 max-h-[60vh] overflow-y-auto">
