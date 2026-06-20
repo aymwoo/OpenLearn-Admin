@@ -1,0 +1,3 @@
+## 2024-06-20 - Optimize system info polling performance
+**Learning:** The Rust `sysinfo` crate can be expensive if you call `refresh_all()` or instantiate new `Disks::new_with_refreshed_list()` structs repeatedly (like on every dashboard polling interval). `refresh_all()` queries many system stats that might not be needed.
+**Action:** When periodically polling system states, cache structs like `Disks` in the Tauri `AppState` and selectively update required metrics using `sys.refresh_cpu_usage()`, `sys.refresh_memory()`, and `disks.refresh(true)` instead of doing full re-initializations or full refreshes. Ensure `System::new_all()` is used when initializing `System` so CPUs are discovered correctly.
