@@ -180,9 +180,12 @@ export default function Settings() {
         </div>
 
         <div className="mb-6 flex items-center justify-between">
-          <span className="text-base text-[#566167]">强制用远端覆盖本地冲突</span>
+          <span id="label-force-push" className="text-base text-[#566167]">强制用远端覆盖本地冲突</span>
           <button
             type="button"
+            role="switch"
+            aria-checked={config.forcePush || false}
+            aria-labelledby="label-force-push"
             onClick={() => setConfig({ ...config, forcePush: !config.forcePush })}
             className={`w-12 h-6 rounded-full transition-colors ${config.forcePush ? 'bg-[#4d59a3]' : 'bg-[#e7eff5]'}`}
           >
@@ -191,9 +194,12 @@ export default function Settings() {
         </div>
 
         <div className="mb-6 flex items-center justify-between">
-          <span className="text-base text-[#566167]">拉取前备份</span>
+          <span id="label-backup-pull" className="text-base text-[#566167]">拉取前备份</span>
           <button
             type="button"
+            role="switch"
+            aria-checked={config.backupBeforePull || false}
+            aria-labelledby="label-backup-pull"
             onClick={() => setConfig({ ...config, backupBeforePull: !config.backupBeforePull })}
             className={`w-14 h-7 rounded-full transition-colors ${config.backupBeforePull ? 'bg-[#4d59a3]' : 'bg-[#e7eff5]'}`}
           >
@@ -203,11 +209,14 @@ export default function Settings() {
 
         <div className="mb-8 flex items-center justify-between">
           <div className="flex flex-col">
-            <span className="text-base text-[#566167]">自动恢复 web.config</span>
+            <span id="label-auto-restore" className="text-base text-[#566167]">自动恢复 web.config</span>
             <span className="text-xs text-[#888] mt-1">更新后自动恢复本地的 web.config 文件</span>
           </div>
           <button
             type="button"
+            role="switch"
+            aria-checked={config.autoRestoreWebConfig || false}
+            aria-labelledby="label-auto-restore"
             onClick={() => setConfig({ ...config, autoRestoreWebConfig: !config.autoRestoreWebConfig })}
             className={`w-14 h-7 rounded-full transition-colors ${config.autoRestoreWebConfig ? 'bg-[#4d59a3]' : 'bg-[#e7eff5]'}`}
           >
