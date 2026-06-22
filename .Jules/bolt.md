@@ -1,0 +1,3 @@
+## 2024-10-25 - Caching `sysinfo::Disks` and Selective System Refresh
+**Learning:** `sysinfo::System::refresh_all()` is expensive to call repeatedly in a polling loop, particularly when only CPU and memory metrics are required. Additionally, dynamically allocating a `Disks` object on every API call is inefficient and consumes unnecessary resources.
+**Action:** When periodically polling system state, utilize selective refresh functions (like `sys.refresh_cpu_usage()` and `sys.refresh_memory()`). For relatively static hardware structures like `Disks`, initialize them once during application startup (e.g., inside `AppState`) and invoke `.refresh(true)` on the cached instance rather than recreating it on every poll.
