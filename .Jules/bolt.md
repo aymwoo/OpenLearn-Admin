@@ -1,0 +1,3 @@
+## 2024-06-24 - Optimize system info polling performance
+**Learning:** Calling `sys.refresh_all()` and `Disks::new_with_refreshed_list()` in a loop or frequently polled endpoint causes a massive performance overhead in Tauri backends due to extensive system component scanning. `sysinfo` allows selective updates, and `Disks` can be cached and incrementally updated.
+**Action:** When creating a polling endpoint for system information, cache `Disks` and `System` inside `AppState` wrapped in `Mutex`. Then, call specific metric refresh methods like `sys.refresh_cpu_usage()` and `sys.refresh_memory()`, and use `disks.refresh(true)` on the cached list instead of re-instantiating.
