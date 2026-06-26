@@ -959,9 +959,10 @@ const applyDashboardData = (data: DashboardData) => {
               </div>
               <button 
                 onClick={() => setShowChangelog(false)}
-                className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors"
+                className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-offset-2"
+                aria-label="关闭更新日志"
               >
-                <span className="material-symbols-outlined">close</span>
+                <span className="material-symbols-outlined" aria-hidden="true">close</span>
               </button>
             </div>
             <div className="p-8 max-h-[60vh] overflow-y-auto">
