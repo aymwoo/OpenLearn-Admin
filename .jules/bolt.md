@@ -1,0 +1,3 @@
+## 2024-06-26 - SystemInfo Polling Optimization
+**Learning:** In Tauri applications using the `sysinfo` crate for periodic polling, calling `sys.refresh_all()` and repeatedly creating `Disks::new_with_refreshed_list()` is expensive and causes unnecessary system-wide data collection (e.g., refreshing process lists, network interfaces, components, etc.).
+**Action:** Always selectively refresh only the required metrics (e.g., `sys.refresh_cpu_usage()`, `sys.refresh_memory()`). For `Disks`, cache the instance inside `AppState` (using `Mutex<Disks>`) and update it via `disks.refresh(true)` instead of instantiating a new list on every poll.
