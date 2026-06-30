@@ -1,0 +1,3 @@
+## 2025-06-30 - Tauri Backend System Metrics Polling Optimization
+**Learning:** In the Rust Tauri backend using the `sysinfo` crate, calling `sys.refresh_all()` is extremely expensive when polling system states (like CPU and memory) periodically, as it redundantly rebuilds disk and component lists on every tick. Furthermore, `Disks::new_with_refreshed_list()` adds significant overhead if repeatedly instantiated.
+**Action:** Instead of `refresh_all()`, selectively refresh only the required metrics (`sys.refresh_cpu_usage()`, `sys.refresh_memory()`). For `Disks`, cache it within a `Mutex` in the `AppState`, initialize it explicitly using `System::new_all()` and `Disks::new_with_refreshed_list()`, and update it by calling `disks.refresh(true)` on the cached instance.
