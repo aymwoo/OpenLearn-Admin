@@ -1,3 +1,6 @@
 ## 2024-05-14 - Header Action Buttons Accessibility
 **Learning:** Found several icon-only header buttons lacking ARIA labels, missing `aria-hidden` on icons, and missing keyboard focus outlines (`focus-visible`). This makes it difficult for screen reader and keyboard-only users to understand or interact with the top bar utility actions.
 **Action:** When adding utility or action icons, always include `aria-label`, add `aria-hidden="true"` to the icon itself, and use Tailwind's `focus-visible:ring-2 focus:outline-none` for proper keyboard accessibility.
+## 2025-02-12 - Custom Toggle Switches Accessibility
+**Learning:** Found custom toggle switches lacking proper semantic roles (`role="switch"`), state communication (`aria-checked`), labeling (`aria-labelledby`), and keyboard focus outlines. This makes it impossible for screen reader users to understand their purpose and state, and difficult for keyboard-only users to navigate.
+**Action:** When creating custom toggle switches, always include `role="switch"`, `aria-checked={value}`, `aria-labelledby="{label-id}"`, and use Tailwind's `focus-visible:ring-2 focus-visible:ring-offset-2 focus:outline-none` for proper keyboard accessibility. Ensure the associated label text has a matching `id`.
