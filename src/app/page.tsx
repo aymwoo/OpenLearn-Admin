@@ -193,7 +193,7 @@ const applyDashboardData = (data: DashboardData) => {
 
   useEffect(() => {
     let mounted = true;
-    let interval: any;
+    let interval: ReturnType<typeof setInterval>;
 
     const fetchWSInfo = async () => {
       if (!configRef.current?.webServiceUrl) return;
@@ -959,9 +959,10 @@ const applyDashboardData = (data: DashboardData) => {
               </div>
               <button 
                 onClick={() => setShowChangelog(false)}
-                className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors"
+                className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                aria-label="关闭更新日志"
               >
-                <span className="material-symbols-outlined">close</span>
+                <span className="material-symbols-outlined" aria-hidden="true">close</span>
               </button>
             </div>
             <div className="p-8 max-h-[60vh] overflow-y-auto">
