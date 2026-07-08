@@ -1,0 +1,3 @@
+## 2024-07-08 - Optimize Periodic System Info Polling
+**Learning:** For optimal backend performance when periodically polling system states with the `sysinfo` crate (v0.36.1), calling `sys.refresh_all()` is a significant bottleneck. Furthermore, continuously instantiating `Disks::new_with_refreshed_list()` inside an endpoint is inefficient.
+**Action:** Avoid `sys.refresh_all()`. Selectively refresh required metrics (e.g., `sys.refresh_cpu_usage()`, `sys.refresh_memory()`). Cache `Disks` in `AppState`, explicitly initialize it with `Disks::new_with_refreshed_list()` during setup, and update it on request using `disks.refresh(true)` (which requires a boolean argument in this version). Note that `System` must be initialized with `System::new_all()` to discover CPUs.
