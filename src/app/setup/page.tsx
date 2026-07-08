@@ -364,12 +364,16 @@ export default function SetupWizard() {
             <span className="text-sm text-gray-600">强制覆盖本地冲突</span>
             <button
               type="button"
+              role="switch"
+              aria-checked={config.forcePush}
+              aria-label="强制覆盖本地冲突"
               onClick={() => setConfig({ ...config, forcePush: !config.forcePush })}
-              className={`w-10 h-5 rounded-full transition-colors ${
+              className={`w-10 h-5 rounded-full transition-colors focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-offset-2 focus-visible:ring-[#4d59a3] ${
                 config.forcePush ? 'bg-[#4d59a3]' : 'bg-gray-300'
               }`}
             >
               <span
+                aria-hidden="true"
                 className={`block w-4 h-4 bg-white rounded-full shadow-sm transform transition-transform ${
                   config.forcePush ? 'translate-x-5' : 'translate-x-0.5'
                 }`}
@@ -383,12 +387,16 @@ export default function SetupWizard() {
             <span className="text-sm text-gray-600">拉取前备份</span>
             <button
               type="button"
+              role="switch"
+              aria-checked={config.backupBeforePull}
+              aria-label="拉取前备份"
               onClick={() => setConfig({ ...config, backupBeforePull: !config.backupBeforePull })}
-              className={`w-10 h-5 rounded-full transition-colors ${
+              className={`w-10 h-5 rounded-full transition-colors focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-offset-2 focus-visible:ring-[#4d59a3] ${
                 config.backupBeforePull ? 'bg-[#4d59a3]' : 'bg-gray-300'
               }`}
             >
               <span
+                aria-hidden="true"
                 className={`block w-4 h-4 bg-white rounded-full shadow-sm transform transition-transform ${
                   config.backupBeforePull ? 'translate-x-5' : 'translate-x-0.5'
                 }`}
